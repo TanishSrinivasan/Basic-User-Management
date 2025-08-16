@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign In</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">User Management</div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a class="active" href="login.html">Login</a>
+        <a href="profile.html">Profile</a>
+        <a href="admin-dashboard.html">Admin</a>
+      </nav>
+    </header>
+
+    <h1 class="page-title">Sign in</h1>
+
+    <div class="card" role="region" aria-label="Login form">
+      <form id="loginForm" autocomplete="off" novalidate>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required />
+        </div>
+
+        <div class="controls">
+          <button class="button" type="submit">Sign in</button>
+          <a class="button ghost" href="register.html">Create account</a>
+        </div>
+        <div id="loginMsg" class="help"></div>
+      </form>
+    </div>
+
+    <div class="footer small">Tip: Demo admin account — <strong>admin@example.com</strong> / <em>Admin@123</em></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      const form = document.getElementById('loginForm');
+      const msg = document.getElementById('loginMsg');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await window.app.loginHandler(form, msg);
+      });
+    })();
+  </script>
+</body>
+</html>

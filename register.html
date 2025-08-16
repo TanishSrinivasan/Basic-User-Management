@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Create Account</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">User Management</div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="register.html">Register</a>
+        <a href="login.html">Login</a>
+        <a href="profile.html">Profile</a>
+        <a href="admin-dashboard.html">Admin</a>
+      </nav>
+    </header>
+
+    <h1 class="page-title">Create an account</h1>
+
+    <div class="card" role="region" aria-label="Register form">
+      <form id="registerForm" autocomplete="off" novalidate>
+        <div class="form-row">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required minlength="3" maxlength="32" placeholder="johndoe" />
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required placeholder="At least 8 characters" />
+          <div class="help small">Use 8+ characters, mix of uppercase, numbers and symbols.</div>
+        </div>
+        <div class="form-row">
+          <label for="confirm">Confirm password</label>
+          <input id="confirm" name="confirm" type="password" required />
+        </div>
+
+        <div class="controls">
+          <button class="button" type="submit">Create account</button>
+          <a class="button ghost" href="login.html">Sign in instead</a>
+        </div>
+        <div id="registerMsg" class="help"></div>
+      </form>
+    </div>
+
+    <div class="footer small">Your information is stored locally in your browser for this demo.</div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      const form = document.getElementById('registerForm');
+      const msg = document.getElementById('registerMsg');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await window.app.registerHandler(form, msg);
+      });
+    })();
+  </script>
+</body>
+</html>

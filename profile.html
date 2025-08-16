@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your Profile</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">User Management</div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+        <a class="active" href="profile.html">Profile</a>
+        <a href="admin-dashboard.html">Admin</a>
+      </nav>
+    </header>
+
+    <h1 class="page-title">Profile</h1>
+
+    <div class="card" id="profileCard">
+      <div id="profileContent" class="small">Loading...</div>
+    </div>
+
+    <div class="footer small">Manage your account. Sign out when finished.</div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      const content = document.getElementById('profileContent');
+      const user = window.app.getCurrentUser();
+      if (!user){
+        content.innerHTML = '<p class="notice error">You are not signed in. <a href="login.html">Sign in</a></p>';
+        return;
+      }
+
+      content.innerHTML = `
+        <form id="profileForm" novalidate>
+          <div class="form-row"><label>Username</label><input name="username" value="${user.username}" required /></div>
+          <div class="form-row"><label>Email</label><input name="email" type="email" value="${user.email}" required /></div>
+          <div class="controls"><button class="button" type="submit">Save changes</button> <button id="signout" class="button ghost" type="button">Sign out</button></div>
+          <div id="profileMsg" class="help"></div>
+        </form>
+        <hr style="margin:14px 0">
+        <h3>Change password</h3>
+        <form id="pwdForm" novalidate>
+          <div class="form-row"><label>Current password</label><input name="oldPassword" type="password" required /></div>
+          <div class="form-row"><label>New password</label><input name="newPassword" type="password" required /></div>
+          <div class="form-row"><label>Confirm new password</label><input name="confirmNew" type="password" required /></div>
+          <div class="controls"><button class="button" type="submit">Change password</button></div>
+          <div id="pwdMsg" class="help"></div>
+        </form>
+      `;
+
+      const profileForm = document.getElementById('profileForm');
+      const profileMsg = document.getElementById('profileMsg');
+      profileForm.addEventListener('submit', async (e)=>{ e.preventDefault(); await window.app.profileSaveHandler(profileForm, profileMsg); });
+
+      const pwdForm = document.getElementById('pwdForm');
+      const pwdMsg = document.getElementById('pwdMsg');
+      pwdForm.addEventListener('submit', async (e)=>{ e.preventDefault(); await window.app.changePasswordHandler(pwdForm, pwdMsg); });
+
+      document.getElementById('signout').addEventListener('click', ()=>{ window.app.clearCurrentUser ? window.app.clearCurrentUser() : localStorage.removeItem('currentUser'); window.location.href='login.html'; });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin • Users</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">User Management</div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+        <a href="profile.html">Profile</a>
+        <a class="active" href="admin-dashboard.html">Admin</a>
+      </nav>
+    </header>
+
+    <h1 class="page-title">Admin — Manage Users</h1>
+
+    <div class="card">
+      <div id="adminNote" class="small"></div>
+      <table class="table" aria-describedby="adminNote">
+        <thead><tr><th>#</th><th>Username</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
+        <tbody id="userTableBody"><tr><td colspan="5" class="small">Loading...</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="footer small">Only administrators should access this section.</div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      try {
+        window.app.requireAdminOrRedirect();
+      } catch(e) {
+        console.warn(e);
+        return;
+      }
+      const body = document.getElementById('userTableBody');
+      window.app.adminListUsers(body);
+      document.addEventListener('click', (ev)=>{
+        const btn = ev.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        window.app.adminHandleAction(action, id);
+      });
+    })();
+  </script>
+</body>
+</html>
